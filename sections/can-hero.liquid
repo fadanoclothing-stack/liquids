@@ -1,0 +1,348 @@
+{% comment %}
+  Can Hero Carousel
+  Full-viewport flavor slider: floating tilted cans, oversized sliding
+  flavor titles, per-slide background gradient crossfade, rolling counter.
+  No dependencies — one CSS + one JS asset, initialized via [data-can-hero].
+{% endcomment %}
+
+{{ 'can-hero.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'can-hero.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign hf = section.settings.heading_font
+  assign brand = section.settings.logo_text | default: 'ICE TEA'
+  assign brand_words = brand | upcase | split: ' '
+  assign autoplay_ms = 0
+  if section.settings.autoplay
+    assign autoplay_ms = section.settings.autoplay_speed | times: 1000
+  endif
+-%}
+
+{% style %}
+  {{ hf | font_face: font_display: 'swap' }}
+  #CanHero-{{ section.id }} {
+    --chc-font: {{ hf.family }}, {{ hf.fallback_families }};
+    --chc-height: {{ section.settings.section_height }}svh;
+  }
+  #CanHero-{{ section.id }} .chc-title { font-weight: {{ hf.weight | default: 500 }}; }
+{% endstyle %}
+
+<section
+  class="chc"
+  id="CanHero-{{ section.id }}"
+  data-can-hero
+  data-autoplay="{{ autoplay_ms }}"
+  aria-label="{{ 'Flavor carousel' | escape }}"
+>
+
+  <div class="chc-bg chc-bg-a"></div>
+  <div class="chc-bg chc-bg-b"></div>
+  <div class="chc-vignette"></div>
+
+  <div class="chc-titles" aria-hidden="true">
+    {%- for block in section.blocks -%}
+      <h2 class="chc-title">{{ block.settings.title | escape }}</h2>
+    {%- endfor -%}
+  </div>
+
+  <div class="chc-cans">
+    {%- for block in section.blocks -%}
+      <div
+        class="chc-can"
+        data-glow="{{ block.settings.color_glow }}"
+        data-deep="{{ block.settings.color_deep }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="chc-can-float">
+          {%- if block.settings.image -%}
+            <img
+              class="chc-can-img"
+              src="{{ block.settings.image | image_url: width: 900 }}"
+              srcset="{{ block.settings.image | image_url: width: 480 }} 480w, {{ block.settings.image | image_url: width: 720 }} 720w, {{ block.settings.image | image_url: width: 1080 }} 1080w"
+              sizes="(max-width: 900px) 42vw, 22vw"
+              width="{{ block.settings.image.width }}"
+              height="{{ block.settings.image.height }}"
+              alt="{{ block.settings.title | escape }}"
+              {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            >
+          {%- else -%}
+            {%- assign flavor_word = block.settings.title | split: ' ' | first -%}
+            <div
+              class="chc-ph"
+              data-accent="{{ block.settings.color_accent }}"
+              data-flavor="{{ flavor_word | escape }}"
+              data-brand="{{ brand | escape }}"
+            ></div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <header class="chc-header">
+    <a class="chc-logo" href="{{ section.settings.logo_link | default: routes.root_url }}">
+      {%- for word in brand_words -%}<span>{{ word }}</span>{%- endfor -%}
+    </a>
+    {%- if section.settings.menu_link != blank -%}
+      <a class="chc-burger" href="{{ section.settings.menu_link }}" aria-label="Menu"><span></span><span></span></a>
+    {%- else -%}
+      <button class="chc-burger" type="button" aria-label="Menu" onclick="document.dispatchEvent(new CustomEvent('chc:menu'))"><span></span><span></span></button>
+    {%- endif -%}
+  </header>
+
+  {%- if section.settings.show_counter -%}
+    <div class="chc-counter" aria-live="polite">
+      <span class="chc-count-cur">1</span><span>/</span><span class="chc-count-total">{{ section.blocks.size }}</span>
+    </div>
+  {%- endif -%}
+
+  <button class="chc-arrow chc-prev" type="button" aria-label="Previous flavor">
+    <svg viewBox="0 0 14 24" fill="none"><path d="M12 2 3 12l9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="chc-arrow chc-next" type="button" aria-label="Next flavor">
+    <svg viewBox="0 0 14 24" fill="none"><path d="M2 2l9 10-9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="chc-bottom">
+    <div class="chc-descs">
+      {%- for block in section.blocks -%}
+        <div class="chc-desc">
+          {%- if block.settings.tagline != blank -%}
+            <p class="chc-tagline">{{ block.settings.tagline | escape }}</p>
+          {%- endif -%}
+          <div class="chc-features">
+            {%- if block.settings.feature_1 != blank -%}
+              <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>{{ block.settings.feature_1 | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.feature_2 != blank -%}
+              <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>{{ block.settings.feature_2 | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.feature_3 != blank -%}
+              <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>{{ block.settings.feature_3 | escape }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.cta_label != blank -%}
+      <a class="chc-cta" href="{{ section.settings.cta_link | default: '#' }}">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Can Hero Carousel",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Branding"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "info": "Each word becomes its own stacked line. Also printed on placeholder cans.",
+      "default": "OKA ICE TEA"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo link"
+    },
+    {
+      "type": "url",
+      "id": "menu_link",
+      "label": "Menu icon link",
+      "info": "Where the top-right menu icon points. Leave empty to fire a 'chc:menu' event for a custom drawer."
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Font",
+      "info": "For the closest match to the reference, pick a grotesque sans such as Archivo.",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "label": "Section height",
+      "unit": "svh",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counter",
+      "label": "Show slide counter",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Get in touch"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Change slides every",
+      "unit": "s",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Flavor slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Flavor name (giant title)",
+          "default": "Tropical Island Tea"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Can image",
+          "info": "Transparent PNG/WebP of the can, roughly 3:7 tall. A placeholder can is drawn until you set one."
+        },
+        {
+          "type": "textarea",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "Bright, tropical flavors from fruits of exotic islands"
+        },
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Feature 1",
+          "default": "Served Cold"
+        },
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Feature 2",
+          "default": "Shake Well"
+        },
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Feature 3",
+          "default": "No Added Sugar"
+        },
+        {
+          "type": "color",
+          "id": "color_glow",
+          "label": "Background glow color",
+          "default": "#1c3a5e"
+        },
+        {
+          "type": "color",
+          "id": "color_deep",
+          "label": "Background deep color",
+          "default": "#081326"
+        },
+        {
+          "type": "color",
+          "id": "color_accent",
+          "label": "Accent color (placeholder can)",
+          "default": "#d92b2b"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Can Hero Carousel",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Classic Lemon Tea",
+            "tagline": "Crisp, zesty lemon brewed into smooth black tea",
+            "color_glow": "#3d3418",
+            "color_deep": "#15100a",
+            "color_accent": "#e8b23a"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Berry Bliss Tea",
+            "tagline": "Dark berries and hibiscus with a soft floral finish",
+            "color_glow": "#3a1f3d",
+            "color_deep": "#140a18",
+            "color_accent": "#c94f7c"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Tropical Island Tea",
+            "tagline": "Bright, tropical flavors from fruits of exotic islands",
+            "color_glow": "#1c3a5e",
+            "color_deep": "#081326",
+            "color_accent": "#d92b2b"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Green Garden Tea",
+            "tagline": "Garden greens with cucumber, mint and cool jasmine",
+            "color_glow": "#16381f",
+            "color_deep": "#06140a",
+            "color_accent": "#5cb85a"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Peach Sunset Tea",
+            "tagline": "Ripe peach and apricot slow-steeped at golden hour",
+            "color_glow": "#402417",
+            "color_deep": "#180b05",
+            "color_accent": "#e06a3b"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Hero Carousel — demo</title>
+<link rel="stylesheet" href="../assets/can-hero.css">
+<style>
+  html, body { margin: 0; background: #04060b; }
+</style>
+</head>
+<body>
+
+<section class="chc" id="canHeroDemo" data-can-hero data-start="2" data-autoplay="0" aria-label="Flavor carousel">
+
+  <div class="chc-bg chc-bg-a"></div>
+  <div class="chc-bg chc-bg-b"></div>
+  <div class="chc-vignette"></div>
+
+  <!-- giant flavor titles -->
+  <div class="chc-titles" aria-hidden="true">
+    <h2 class="chc-title">Classic Lemon Tea</h2>
+    <h2 class="chc-title">Berry Bliss Tea</h2>
+    <h2 class="chc-title">Tropical Island Tea</h2>
+    <h2 class="chc-title">Green Garden Tea</h2>
+    <h2 class="chc-title">Peach Sunset Tea</h2>
+  </div>
+
+  <!-- cans -->
+  <div class="chc-cans">
+    <div class="chc-can" data-glow="#3d3418" data-deep="#15100a">
+      <div class="chc-can-float"><div class="chc-ph" data-accent="#e8b23a" data-flavor="Lemon" data-brand="OKA ICE TEA"></div></div>
+    </div>
+    <div class="chc-can" data-glow="#3a1f3d" data-deep="#140a18">
+      <div class="chc-can-float"><div class="chc-ph" data-accent="#c94f7c" data-flavor="Berry" data-brand="OKA ICE TEA"></div></div>
+    </div>
+    <div class="chc-can" data-glow="#1c3a5e" data-deep="#081326">
+      <div class="chc-can-float"><div class="chc-ph" data-accent="#d92b2b" data-flavor="Tropical" data-brand="OKA ICE TEA"></div></div>
+    </div>
+    <div class="chc-can" data-glow="#16381f" data-deep="#06140a">
+      <div class="chc-can-float"><div class="chc-ph" data-accent="#5cb85a" data-flavor="Green" data-brand="OKA ICE TEA"></div></div>
+    </div>
+    <div class="chc-can" data-glow="#402417" data-deep="#180b05">
+      <div class="chc-can-float"><div class="chc-ph" data-accent="#e06a3b" data-flavor="Peach" data-brand="OKA ICE TEA"></div></div>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="chc-header">
+    <a class="chc-logo" href="#"><span>OKA</span><span>ICE</span><span>TEA</span></a>
+    <button class="chc-burger" type="button" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <!-- counter -->
+  <div class="chc-counter" aria-live="polite">
+    <span class="chc-count-cur">1</span><span>/</span><span class="chc-count-total">5</span>
+  </div>
+
+  <!-- arrows -->
+  <button class="chc-arrow chc-prev" type="button" aria-label="Previous flavor">
+    <svg viewBox="0 0 14 24" fill="none"><path d="M12 2 3 12l9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="chc-arrow chc-next" type="button" aria-label="Next flavor">
+    <svg viewBox="0 0 14 24" fill="none"><path d="M2 2l9 10-9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- bottom -->
+  <div class="chc-bottom">
+    <div class="chc-descs">
+      <div class="chc-desc">
+        <p class="chc-tagline">Crisp, zesty lemon brewed into smooth black tea</p>
+        <div class="chc-features">
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>Served Cold</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>Shake Well</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>No Added Sugar</span>
+        </div>
+      </div>
+      <div class="chc-desc">
+        <p class="chc-tagline">Dark berries and hibiscus with a soft floral finish</p>
+        <div class="chc-features">
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>Served Cold</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>Shake Well</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>No Added Sugar</span>
+        </div>
+      </div>
+      <div class="chc-desc">
+        <p class="chc-tagline">Bright, tropical flavors from fruits of exotic islands</p>
+        <div class="chc-features">
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>Served Cold</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>Shake Well</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>No Added Sugar</span>
+        </div>
+      </div>
+      <div class="chc-desc">
+        <p class="chc-tagline">Garden greens with cucumber, mint and cool jasmine</p>
+        <div class="chc-features">
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>Served Cold</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>Shake Well</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>No Added Sugar</span>
+        </div>
+      </div>
+      <div class="chc-desc">
+        <p class="chc-tagline">Ripe peach and apricot slow-steeped at golden hour</p>
+        <div class="chc-features">
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="3" y="1" width="3.4" height="15" rx="1" fill="#fff"/><rect x="10.6" y="1" width="3.4" height="15" rx="1" fill="#fff"/></svg>Served Cold</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><g transform="translate(8.5,8.5)"><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(60)"/><rect x="-1.7" y="-8" width="3.4" height="16" rx="1.7" fill="#fff" transform="rotate(120)"/></g></svg>Shake Well</span>
+          <span class="chc-feature"><svg viewBox="0 0 17 17"><rect x="1" y="4" width="15" height="3.4" rx="1" fill="#fff"/><rect x="1" y="10" width="15" height="3.4" rx="1" fill="#fff"/></svg>No Added Sugar</span>
+        </div>
+      </div>
+    </div>
+    <a class="chc-cta" href="#contact">Get in touch</a>
+  </div>
+
+</section>
+
+<script src="../assets/can-hero.js" defer></script>
+</body>
+</html>
